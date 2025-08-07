@@ -1,0 +1,17 @@
+<?xml version="1.0"?>
+<package format="3">
+  <name>argos3_rl</name>
+  <version>0.0.1</version>
+  <description>Simple RL controller for Argos Foot-bot</description>
+  <maintainer email="tameem@example.com">Tameem</maintainer>
+  <license>MIT</license>
+
+  <buildtool_depend>ament_cmake</buildtool_depend>
+  <depend>rclcpp</depend>
+  <depend>geometry_msgs</depend>
+  <depend>sensor_msgs</depend>
+
+  <export>
+    <build_type>ament_cmake</build_type>
+  </export>
+</package>

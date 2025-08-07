@@ -1,0 +1,48 @@
+<?xml version="1.0" ?>
+<argos-configuration>
+  <framework>
+    <experiment length="0" random_seed="42" ticks_per_second="10"/>
+  </framework>
+  <media>
+    <led id="target" />
+  </media>
+  <arena size="5, 5, 1" center="0,0,0.5">
+    <!-- <floor id="floor"/> -->
+    <box id="wall_n" size="5,0.1,0.5" movable="false"><body position="0,2.5,0" orientation="0,0,0" /></box>
+    <box id="wall_s" size="5,0.1,0.5" movable="false"><body position="0,-2.5,0" orientation="0,0,0" /></box>
+    <box id="wall_e" size="0.1,5,0.5" movable="false"><body position="2.5,0,0" orientation="0,0,0" /></box>
+    <box id="wall_w" size="0.1,5,0.5" movable="false"><body position="-2.5,0,0" orientation="0,0,0" /></box>
+    <light id="target" position="1,1,0.5" orientation="0,0,0" color="yellow" intensity="5" medium="target" />
+    <foot-bot id="footbot">
+      <body position="0,0,0" orientation="0,0,0" />
+      <controller config="rl_controller" />
+    </foot-bot>
+  </arena>
+  <controllers>
+    <rl_controller id="rl_controller" library="build/libsimple_rl_controller.so">
+      <actuators>
+        <differential_steering implementation="default" />
+      </actuators>
+      <sensors>
+        <footbot_proximity implementation="default" show_rays="true" />
+        <positioning implementation="default" />
+      </sensors>
+      <params max_speed="10.0" />
+    </rl_controller>
+  </controllers>
+  <physics_engines>
+    <dynamics2d id="dyn2d" />
+  </physics_engines>
+  <!-- <visualization>
+    <qt-opengl>
+      <camera>
+        <placement idx="0" position="  0, 0, 10" look_at="0, 0, 0" lens_focal_length="25"/>
+        <placement idx="1" position="  0, 0, 10" look_at="0, 0, 0" lens_focal_length="45"/>
+        <placement idx="2" position="  0, 0, 10" look_at="0, 0, 0" lens_focal_length="120"/>
+        <placement idx="3" position="-30, 0, 10" look_at="0, 0, 0" lens_focal_length="180"/>
+        <placement idx="4" position="-30, 0, 10" look_at="0, 0, 0" lens_focal_length="240"/>
+      </camera>
+      <user_functions label="iAnt_qt_user_functions"/>
+    </qt-opengl>
+  </visualization> -->
+</argos-configuration>
